@@ -26,6 +26,14 @@ from mdg.core.parameters import (
     LearningParameters,
     GraphParameters,
 )
+from mdg.phenotypes import (
+    PhenotypeSeverity,
+    PsychiatricPhenotype,
+    ADHDProfile,
+    DepressionProfile,
+    AnxietyProfile,
+)
+from mdg.backends import get_backend, BackendRegistry
 
 __version__ = "0.1.0"
 __author__ = "MDG Contributors"
@@ -46,6 +54,15 @@ __all__ = [
     "TransitionParameters",
     "LearningParameters",
     "GraphParameters",
+    # Phenotypes
+    "PhenotypeSeverity",
+    "PsychiatricPhenotype",
+    "ADHDProfile",
+    "DepressionProfile",
+    "AnxietyProfile",
+    # Backends
+    "get_backend",
+    "BackendRegistry",
     # Version
     "__version__",
 ]
