@@ -70,8 +70,9 @@ from mdg.phenotypes import ADHDProfile, DepressionProfile, AnxietyProfile
 adhd = ADHDProfile()
 params = adhd.get_transition_parameters()
 
-print(params.reward_sensitivity)    # 0.5 (reduced)
-print(params.inverse_temperature)   # 0.7 (more exploration)
+print(params.reward_sensitivity)    # 1.2 (increased for salience)
+print(params.discount_factor)       # 0.7 (more impulsive)
+print(params.inverse_temperature)   # 2.5 (higher exploration)
 ```
 
 ### Parameter Mappings

@@ -9,12 +9,11 @@ from __future__ import annotations
 
 from typing import Any
 
-import pytest
 import numpy as np
+import pytest
 
-from mdg.backends import get_backend, BackendRegistry
+from mdg.backends import BackendRegistry, get_backend
 from mdg.backends.numpy_backend import NumpyBackend
-
 
 # =============================================================================
 # Backend Registry Tests
@@ -249,7 +248,7 @@ class TestNumpyBackendSpecialFunctions:
         """Should compute softmax probabilities."""
         x = backend.array([1.0, 2.0, 3.0])
         result = backend.softmax(x)
-        
+
         # Check properties of softmax
         assert np.all(result >= 0)  # Non-negative
         np.testing.assert_almost_equal(backend.sum(result), 1.0)  # Sums to 1
@@ -259,7 +258,7 @@ class TestNumpyBackendSpecialFunctions:
         """Should compute sigmoid."""
         x = backend.array([0.0, -10.0, 10.0])
         result = backend.sigmoid(x)
-        
+
         assert abs(result[0] - 0.5) < 1e-10
         assert result[1] < 0.01
         assert result[2] > 0.99
@@ -311,7 +310,7 @@ class TestNumpyBackendRandom:
         # Heavily weight first option
         probs = backend.array([0.9, 0.05, 0.05])
         choices = [int(backend.random_choice(3, p=probs)) for _ in range(100)]
-        
+
         # First option should dominate
         count_zero = sum(1 for c in choices if c == 0)
         assert count_zero > 70
@@ -320,10 +319,10 @@ class TestNumpyBackendRandom:
         """Should produce same results with same seed."""
         backend.set_seed(123)
         samples1 = backend.random_uniform((5,))
-        
+
         backend.set_seed(123)
         samples2 = backend.random_uniform((5,))
-        
+
         np.testing.assert_array_equal(samples1, samples2)
 
 
@@ -408,7 +407,7 @@ class TestNumpyBackendShapeOperations:
 
 
 try:
-    from mdg.backends.torch_backend import TorchBackend, TORCH_AVAILABLE
+    from mdg.backends.torch_backend import TORCH_AVAILABLE, TorchBackend
 except ImportError:
     TORCH_AVAILABLE = False
 
@@ -451,7 +450,7 @@ class TestTorchBackend:
 
 
 try:
-    from mdg.backends.jax_backend import JAXBackend, JAX_AVAILABLE
+    from mdg.backends.jax_backend import JAX_AVAILABLE, JAXBackend
 except ImportError:
     JAX_AVAILABLE = False
 

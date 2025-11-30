@@ -1,31 +1,29 @@
 """Test configuration and fixtures."""
 
-import pytest
 import numpy as np
+import pytest
 
-from mdg.core.nodes import ThoughtNode, LatentNode, InfluenceType, LatentParameters
-from mdg.core.edges import DecisionEdge
 from mdg.core.graph import MemorialDecisionGraph
-from mdg.core.parameters import TransitionParameters, LearningParameters
+from mdg.core.parameters import TransitionParameters
 
 
 @pytest.fixture
 def simple_graph() -> MemorialDecisionGraph:
     """Create a simple graph for testing."""
     graph = MemorialDecisionGraph()
-    
+
     # Create nodes
     n1 = graph.add_thought(id="start", features=[0.5, 0.3])
     n2 = graph.add_thought(id="left", features=[0.7, 0.2])
     n3 = graph.add_thought(id="right", features=[0.3, 0.8])
     n4 = graph.add_thought(id="end", features=[0.9, 0.9])
-    
+
     # Create edges
     graph.add_edge(n1, n2, reward=1.0, cost=0.5)
     graph.add_edge(n1, n3, reward=2.0, cost=1.0)
     graph.add_edge(n2, n4, reward=5.0)
     graph.add_edge(n3, n4, reward=3.0)
-    
+
     return graph
 
 
@@ -33,20 +31,20 @@ def simple_graph() -> MemorialDecisionGraph:
 def bandit_graph() -> MemorialDecisionGraph:
     """Create a two-armed bandit graph for testing."""
     graph = MemorialDecisionGraph()
-    
+
     # Decision state
     decision = graph.add_thought(id="decision", features=[0.5])
-    
+
     # Two arms
     arm1 = graph.add_thought(id="arm1", features=[0.7])
     arm2 = graph.add_thought(id="arm2", features=[0.3])
-    
+
     # Back to decision (loop)
     graph.add_edge(decision, arm1, reward=1.0, metadata={"arm": 1})
     graph.add_edge(decision, arm2, reward=0.5, metadata={"arm": 2})
     graph.add_edge(arm1, decision, reward=0.0)
     graph.add_edge(arm2, decision, reward=0.0)
-    
+
     return graph
 
 

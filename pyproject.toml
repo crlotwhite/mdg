@@ -68,6 +68,14 @@ Documentation = "https://mdg.readthedocs.io"
 Repository = "https://github.com/mdg-project/mdg"
 Issues = "https://github.com/mdg-project/mdg/issues"
 
+[dependency-groups]
+dev = [
+    "mypy>=1.19.0",
+    "pytest>=9.0.1",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.7",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

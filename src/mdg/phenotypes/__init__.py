@@ -21,13 +21,13 @@ Example:
     0.7
 """
 
+from mdg.phenotypes.adhd import ADHDProfile
+from mdg.phenotypes.anxiety import AnxietyProfile
 from mdg.phenotypes.base import (
     PhenotypeSeverity,
     PsychiatricPhenotype,
 )
-from mdg.phenotypes.adhd import ADHDProfile
 from mdg.phenotypes.depression import DepressionProfile
-from mdg.phenotypes.anxiety import AnxietyProfile
 
 __all__ = [
     "PhenotypeSeverity",
