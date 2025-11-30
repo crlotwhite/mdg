@@ -13,7 +13,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "MDG Contributors" }
+    { name = "crlotwhite" }
 ]
 keywords = [
     "computational-psychiatry",
@@ -63,10 +63,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mdg-project/mdg"
+Homepage = "https://github.com/crlotwhite/mdg"
 Documentation = "https://mdg.readthedocs.io"
-Repository = "https://github.com/mdg-project/mdg"
-Issues = "https://github.com/mdg-project/mdg/issues"
+Repository = "https://github.com/crlotwhite/mdg"
+Issues = "https://github.com/crlotwhite/mdg/issues"
 
 [dependency-groups]
 dev = [
